@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عالمنا الصغير يا ساره ❤️</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo (UI) & Amiri (Poetic Letter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --wine: #1b0612;
+      --burgundy: #3b0a26;
+      --purple: #280b3a;
+      --rose: #ff4d88;
+      --rose-soft: #ff99b8;
+      --gold: #ffd166;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      color: #fff5f8;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 77, 136, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(155, 81, 224, 0.26), transparent 44%),
+        radial-gradient(circle at 50% 80%, rgba(255, 209, 102, 0.14), transparent 48%),
+        linear-gradient(135deg, #12040c 0%, #2a071c 38%, #1d0830 72%, #13040d 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-poetic {
+      font-family: 'Amiri', serif;
+    }
+
+    .en-nums {
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* Animated Ambient Background */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 77, 136, 0.045));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 153, 184, 0.24);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.45),
+        0 0 30px rgba(255, 77, 136, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .glow-border {
+      position: relative;
+      border: 1px solid rgba(255, 209, 102, 0.36);
+      box-shadow:
+        0 0 35px rgba(255, 77, 136, 0.28),
+        0 0 65px rgba(155, 81, 224, 0.18),
+        0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Pulsing Heart */
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.18); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.14); }
+      70% { transform: scale(1); }
+    }
+    .animate-heartbeat {
+      animation: heartbeat 1.7s ease-in-out infinite;
+    }
+
+    /* Error Shake */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+    .animate-shake {
+      animation: shake 0.45s ease;
+    }
+
+    /* Typing Cursor */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.1em;
+      background: var(--gold);
+      margin-right: 4px;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+
+    /* Romantic Button */
+    .btn-romantic {
+      background: linear-gradient(135deg, #ff3e7f 0%, #c92a76 55%, #7b2cbf 100%);
+      box-shadow: 0 10px 28px rgba(255, 62, 127, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-romantic:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 36px rgba(255, 62, 127, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .btn-romantic:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* 3D Flip Cards */
+    .flip-card {
+      perspective: 1100px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 190px;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.4rem;
+      text-align: center;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, rgba(255, 62, 127, 0.25), rgba(123, 44, 191, 0.28));
+      border: 1px solid rgba(255, 209, 102, 0.4);
+    }
+
+    /* Polaroid Memory Cards */
+    .memory-card {
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .memory-card:hover {
+      transform: translateY(-6px) rotate(0deg) !important;
+      box-shadow: 0 22px 45px rgba(255, 77, 136, 0.28), 0 0 25px rgba(255, 209, 102, 0.2);
+    }
+
+    /* Music Equalizer */
+    .eq-bar {
+      width: 3px;
+      height: 6px;
+      border-radius: 99px;
+      background: linear-gradient(to top, #ff4d88, #ffd166);
+      transition: height 0.2s ease;
+    }
+    @keyframes eqBounce {
+      0%, 100% { height: 5px; }
+      50% { height: 18px; }
+    }
+    .playing .eq-bar:nth-child(1) { animation: eqBounce 0.65s infinite ease-in-out; }
+    .playing .eq-bar:nth-child(2) { animation: eqBounce 0.45s 0.12s infinite ease-in-out; }
+    .playing .eq-bar:nth-child(3) { animation: eqBounce 0.72s 0.24s infinite ease-in-out; }
+    .playing .eq-bar:nth-child(4) { animation: eqBounce 0.55s 0.08s infinite ease-in-out; }
+
+    /* Loading Progress Bar */
+    @keyframes loadProgress {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    .progress-fill {
+      animation: loadProgress 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Burst Hearts */
+    .burst-heart {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      font-size: 1.5rem;
+      will-change: transform, opacity;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #14040d; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #ff4d88, #7b2cbf);
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body class="relative">
+  <!-- خلفية القلوب والنجوم والبوكيه المتحركة -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- ==========================================
+       1. شاشة التحميل (Loading Screen)
+  =========================================== -->
+  <div id="loadingScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-700"
+       style="background: radial-gradient(circle at center, #3b0a26 0%, #16040e 75%);">
+    <div class="glass-card rounded-3xl p-8 sm:p-10 max-w-sm w-full border border-pink-400/30">
+      <div class="text-6xl mb-4 animate-heartbeat">❤️</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+        استني يا <span class="text-[#ff85b3]">سوسو</span>
+      </h1>
+      <p class="text-pink-100/80 text-sm sm:text-base mb-6 leading-relaxed">
+        بحضرلك حاجة صغيرة تفرح قلبك يا ساره..<br />
+        نور عيني، حياتي، قلبي ❤️
+      </p>
+      <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden border border-white/10">
+        <div class="h-full bg-gradient-to-l from-[#ffd166] via-[#ff4d88] to-[#9b51e0] rounded-full progress-fill"></div>
+      </div>
+      <div class="mt-4 text-xs text-pink-200/70 tracking-wide">✦ ✧ ♥ ✧ ✦</div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       2. شاشة قفل كلمة السر (Password Lock Screen)
+  =========================================== -->
+  <div id="lockScreen" class="fixed inset-0 z-40 hidden flex items-center justify-center px-4 py-8">
+    <div id="lockCard" class="glass-card glow-border rounded-3xl p-7 sm:p-9 max-w-md w-full text-center">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-pink-500/20 border border-pink-300/30 text-3xl mb-4 animate-heartbeat">
+        🔒
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+        كلمة السر يا <span class="text-[#ffd166]">سوسو</span> ❤️
+      </h2>
+      <p class="text-pink-100/80 text-sm sm:text-base mb-6">
+        اكتبي كلمة السر عشان تدخلي عالمنا الصغير يا نور عيني
+      </p>
+
+      <form id="lockForm" class="space-y-4">
+        <input
+          id="passwordInput"
+          type="password"
+          inputmode="text"
+          autocomplete="off"
+          placeholder="اكتبي كلمة السر هنا..."
+          class="w-full rounded-2xl bg-white/10 border border-pink-300/30 focus:border-[#ffd166] focus:outline-none px-5 py-3.5 text-center text-white placeholder-pink-200/60 text-lg tracking-widest transition"
+        />
+        <p id="errorMsg" class="text-xs sm:text-sm text-[#ff8fa3] font-semibold hidden">
+          غلط يا قلبي.. جربي تاني (تلميح: كلمة السر هي <span class="en-nums font-bold text-[#ffd166]">love</span> ❤️)
+        </p>
+        <button type="submit" class="btn-romantic w-full rounded-2xl py-3.5 text-white font-bold text-lg cursor-pointer">
+          دخول لقلب حوده ❤️
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       المحتوى الرئيسي (Main Content)
+  =========================================== -->
+  <main id="mainContent" class="relative z-10 hidden max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-36 space-y-12 sm:space-y-16">
+
+    <!-- 9. شريط/درج إعداد الملفات السريع (Collapsible Quick Setup Drawer) -->
+    <section class="glass-card rounded-2xl border border-[#ffd166]/30 overflow-hidden">
+      <button
+        id="setupDrawerBtn"
+        type="button"
+        aria-expanded="false"
+        class="w-full px-5 py-3.5 flex items-center justify-between text-right hover:bg-white/5 transition cursor-pointer"
+      >
+        <div class="flex items-center gap-2.5">
+          <span class="text-lg">⚙️</span>
+          <span class="font-bold text-sm sm:text-base text-[#ffd166]">إعداد الملفات السريع</span>
+          <span class="text-[11px] sm:text-xs text-pink-200/75 hidden sm:inline">(معاينة فورية + أسماء النشر)</span>
+        </div>
+        <span id="setupChevron" class="text-pink-200 text-sm transition-transform duration-300">▼</span>
+      </button>
+
+      <div id="setupDrawerPanel" class="hidden px-5 pb-5 pt-2 border-t border-white/10 space-y-4 text-xs sm:text-sm">
+        <p class="text-pink-100/85 leading-relaxed">
+          تقدر تختار الملفات من جهازك دلوقتي للمعاينة الفورية داخل الصفحة، وعند النشر النهائي على <strong>GitHub Pages</strong> أو <strong>Netlify</strong> ضع الملفات بنفس الأسماء دي بجانب <span class="en-nums text-[#ffd166]">index.html</span>:
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center en-nums">
+          <div class="rounded-xl bg-black/35 border border-pink-300/20 p-2 text-pink-100">photo_1.jpg</div>
+          <div class="rounded-xl bg-black/35 border border-pink-300/20 p-2 text-pink-100">photo_2.jpg</div>
+          <div class="rounded-xl bg-black/35 border border-pink-300/20 p-2 text-pink-100">photo_3.jpg</div>
+          <div class="rounded-xl bg-black/35 border border-pink-300/20 p-2 text-pink-100">photo_4.jpg</div>
+          <div class="rounded-xl bg-black/35 border border-pink-300/20 p-2 text-[#ffd166]">video_1.mp4</div>
+          <div class="rounded-xl bg-black/35 border border-pink-300/20 p-2 text-[#ffd166]">video_2.mp4</div>
+          <div class="rounded-xl bg-black/35 border border-pink-300/20 p-2 text-[#ff85b3] col-span-2">amr_diab.mp3</div>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <label class="px-4 py-2 rounded-xl bg-pink-500/25 hover:bg-pink-500/40 border border-pink-300/35 text-white font-bold cursor-pointer transition">
+            📸 ارفع صورك دلوقتي (حتى 4 صور)
+            <input id="drawerPhotosInput" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+          <label class="px-4 py-2 rounded-xl bg-purple-500/25 hover:bg-purple-500/40 border border-purple-300/35 text-white font-bold cursor-pointer transition">
+            🎬 اختر الفيديو الأول
+            <input id="drawerVideo1Input" type="file" accept="video/*" class="hidden" />
+          </label>
+          <label class="px-4 py-2 rounded-xl bg-purple-500/25 hover:bg-purple-500/40 border border-purple-300/35 text-white font-bold cursor-pointer transition">
+            🎬 اختر الفيديو الثاني
+            <input id="drawerVideo2Input" type="file" accept="video/*" class="hidden" />
+          </label>
+          <label class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-[#ffd166]/40 text-[#ffd166] font-bold cursor-pointer transition">
+            🎵 اختر أغنية عمرو دياب
+            <input id="drawerAudioInput" type="file" accept="audio/*" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. القسم الرئيسي (Hero Section) -->
+    <section class="glass-card glow-border rounded-[2rem] p-7 sm:p-11 text-center relative overflow-hidden">
+      <div class="absolute -top-12 -right-12 w-36 h-36 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-purple-500/25 rounded-full blur-3xl pointer-events-none"></div>
+
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#ffd166]/40 text-xs sm:text-sm text-[#ffd166] font-bold mb-5">
+        <span>❤️</span>
+        <span>من يوم</span>
+        <span class="en-nums">24/08/2025</span>
+      </span>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight text-white mb-4">
+        أهلاً يا أجمل <span class="text-transparent bg-clip-text bg-gradient-to-l from-[#ffd166] via-[#ff7eb3] to-[#ff4d88]">ساره</span> في الدنيا
+      </h1>
+
+      <div class="text-xl sm:text-2xl font-bold text-pink-100 min-h-[2.2rem] mb-4">
+        <span id="typingText"></span><span class="typing-cursor"></span>
+      </div>
+
+      <p class="text-pink-100/85 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+        ركن صغير معمول مخصوص ليكي يا سوسو، عشان كل ما تفتحيه تفتكري قد إيه إنتي غالية على قلبي، وإن وجودك هو أحلى حاجة حصلت في أيامي ❤️
+      </p>
+
+      <!-- أزرار تنقل سريعة -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mt-7">
+        <a href="#counterSection" class="px-4 py-2 rounded-full bg-white/10 hover:bg-pink-500/30 border border-pink-300/30 text-xs sm:text-sm font-semibold transition">العداد ⏳</a>
+        <a href="#letterSection" class="px-4 py-2 rounded-full bg-white/10 hover:bg-pink-500/30 border border-pink-300/30 text-xs sm:text-sm font-semibold transition">رسالتي ليكي 💌</a>
+        <a href="#gallerySection" class="px-4 py-2 rounded-full bg-white/10 hover:bg-pink-500/30 border border-pink-300/30 text-xs sm:text-sm font-semibold transition">ذكرياتنا 📸</a>
+        <a href="#cardsSection" class="px-4 py-2 rounded-full bg-white/10 hover:bg-pink-500/30 border border-pink-300/30 text-xs sm:text-sm font-semibold transition">كروت حب 🌹</a>
+        <a href="#surpriseSection" class="px-4 py-2 rounded-full bg-pink-500/25 hover:bg-pink-500/45 border border-[#ffd166]/40 text-xs sm:text-sm font-bold text-[#ffd166] transition">مفاجأة 🎁</a>
+      </div>
+    </section>
+
+    <!-- 4. قسم العداد الزمني المباشر (Live Counter) -->
+    <section id="counterSection" class="glass-card rounded-[2rem] p-6 sm:p-9 text-center">
+      <div class="inline-flex items-center gap-2 text-pink-200/90 text-sm font-bold mb-2">
+        <span>⏳</span>
+        <span>بقالنا مع بعض من أول يوم</span>
+        <span class="en-nums text-[#ffd166]">24/08/2025</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-6">
+        كل ثانية معاكي يا <span class="text-[#ff85b3]">سوسو</span> ذكرى حلوة ❤️
+      </h2>
+
+      <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-4" dir="ltr">
+        <div class="rounded-2xl bg-white/10 border border-pink-300/25 py-4 px-2">
+          <div id="cntYears" class="en-nums text-2xl sm:text-3xl font-extrabold text-[#ffd166]">0</div>
+          <div class="text-xs text-pink-100/80 mt-1">سنة</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-pink-300/25 py-4 px-2">
+          <div id="cntMonths" class="en-nums text-2xl sm:text-3xl font-extrabold text-[#ff85b3]">0</div>
+          <div class="text-xs text-pink-100/80 mt-1">شهر</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-pink-300/25 py-4 px-2">
+          <div id="cntDays" class="en-nums text-2xl sm:text-3xl font-extrabold text-white">0</div>
+          <div class="text-xs text-pink-100/80 mt-1">يوم</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-pink-300/25 py-4 px-2">
+          <div id="cntHours" class="en-nums text-2xl sm:text-3xl font-extrabold text-white">0</div>
+          <div class="text-xs text-pink-100/80 mt-1">ساعة</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-pink-300/25 py-4 px-2">
+          <div id="cntMinutes" class="en-nums text-2xl sm:text-3xl font-extrabold text-[#ff85b3]">0</div>
+          <div class="text-xs text-pink-100/80 mt-1">دقيقة</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-pink-300/25 py-4 px-2">
+          <div id="cntSeconds" class="en-nums text-2xl sm:text-3xl font-extrabold text-[#ffd166]">0</div>
+          <div class="text-xs text-pink-100/80 mt-1">ثانية</div>
+        </div>
+      </div>
+
+      <p class="mt-5 text-xs sm:text-sm text-pink-200/80">
+        وكل سنة وانتي معايا ومنورة حياتي يا نور عيني ✨
+      </p>
+    </section>
+
+    <!-- الفيديو الأول مباشرة أسفل العداد الزمني -->
+    <section id="video1DropZone" class="glass-card glow-border rounded-[2rem] p-5 sm:p-8 text-center transition">
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-pink-500/20 border border-pink-300/30 text-xs sm:text-sm text-pink-100 font-bold mb-4">
+        <span>🎬</span>
+        <span>فيديو البداية</span>
+      </div>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-5">
+        يوم ما اتقابلنا ❤️
+      </h3>
+      <div class="relative rounded-2xl overflow-hidden border border-[#ffd166]/35 bg-black/55 shadow-2xl max-w-md mx-auto">
+        <video
+          id="video1"
+          src="video_1.mp4"
+          controls
+          playsinline
+          preload="metadata"
+          class="w-full h-auto max-h-[480px] object-contain bg-black"
+        >
+          متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+      </div>
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+        <label class="px-4 py-2 rounded-xl bg-white/10 hover:bg-pink-500/30 border border-pink-300/35 text-xs sm:text-sm font-bold text-white cursor-pointer transition">
+          اختر الفيديو من جهازك
+          <input id="video1FileInput" type="file" accept="video/*" class="hidden" />
+        </label>
+        <label class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-[#ffd166]/40 text-xs sm:text-sm font-bold text-[#ffd166] cursor-pointer transition">
+          🎵 صوت للفيديو الأول
+          <input id="video1AudioInput" type="file" accept="audio/*" class="hidden" />
+        </label>
+        <span class="text-[11px] sm:text-xs text-pink-200/65">أو اسحب الفيديو وأفلته هنا (<span class="en-nums text-[#ffd166]">video_1.mp4</span>)</span>
+      </div>
+      <audio id="video1AudioPlayer" class="hidden" preload="metadata"></audio>
+    </section>
+
+    <!-- 5. قسم الرسالة الرئيسية (Main Love Letter) -->
+    <section id="letterSection" class="glass-card glow-border rounded-[2.2rem] p-7 sm:p-12 text-center relative overflow-hidden">
+      <div class="text-4xl sm:text-5xl mb-3 animate-heartbeat">💌</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-l from-[#ffd166] via-[#ff85b3] to-white mb-6">
+        رسالة من قلبي ليكي يا سوسو
+      </h2>
+
+      <div class="relative rounded-3xl bg-black/25 border border-pink-300/25 p-6 sm:p-9 max-w-2xl mx-auto">
+        <span class="absolute top-3 right-4 text-3xl text-[#ffd166]/40 font-poetic">“</span>
+        <p class="font-poetic text-xl sm:text-2xl md:text-[1.75rem] leading-[2.15] text-pink-50 whitespace-pre-line">
+وعايز أوصلها إنها مش مجرد حد في حياتي عادي، لا هي النور اللي بشوف بيه، وهي النفس اللي بتنفسه، واللي من غيره معرفش أعيش ثانية، وهي اللي عرفتني يعني إيه حب ويعني إيه فرحة.
+وجودها عوضني عن حاجات كتير أوي، خلتني أحب الحياة بوجودها جنبي، فهي عوض ربنا ليا.
+وبدعي كل يوم إنها تفضل جنبي العمر كله، وربنا يقدرني وأسعدها وأجبلها كل حاجة نفسها فيها، وأعوضها عن أي حزن شافته.
+        </p>
+        <span class="absolute bottom-2 left-4 text-3xl text-[#ffd166]/40 font-poetic">”</span>
+      </div>
+
+      <div class="mt-6 flex items-center justify-center gap-3 text-xl">
+        <span class="animate-heartbeat">❤️</span>
+        <span class="text-sm sm:text-base font-bold text-[#ffd166]">سوسو .. نور عيني .. حياتي .. قلبي</span>
+        <span class="animate-heartbeat">❤️</span>
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm">
+        <label class="px-4 py-2 rounded-xl bg-white/10 hover:bg-pink-500/30 border border-pink-300/35 font-bold text-white cursor-pointer transition">
+          🎬 أضف/بدّل فيديو للرسالة
+          <input id="letterVideoInput" type="file" accept="video/*" class="hidden" />
+        </label>
+        <label class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-[#ffd166]/40 font-bold text-[#ffd166] cursor-pointer transition">
+          🎵 أضف/بدّل صوت للرسالة
+          <input id="letterAudioInput" type="file" accept="audio/*" class="hidden" />
+        </label>
+      </div>
+      <div id="letterMediaPreview" class="mt-4 hidden max-w-md mx-auto space-y-2">
+        <video id="letterExtraVideo" controls playsinline class="hidden w-full rounded-2xl border border-pink-300/30 bg-black"></video>
+        <audio id="letterExtraAudio" controls class="hidden w-full"></audio>
+      </div>
+    </section>
+
+    <!-- الفيديو الثاني مباشرة أسفل الرسالة الرئيسية -->
+    <section id="video2DropZone" class="glass-card glow-border rounded-[2rem] p-5 sm:p-8 text-center transition">
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-purple-500/25 border border-pink-300/30 text-xs sm:text-sm text-pink-100 font-bold mb-4">
+        <span>✨</span>
+        <span>من قلبي ليكي</span>
+      </div>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-5">
+        لأنك عوض ربنا ليا 💫
+      </h3>
+      <div class="relative rounded-2xl overflow-hidden border border-[#ffd166]/35 bg-black/55 shadow-2xl max-w-md mx-auto">
+        <video
+          id="video2"
+          src="video_2.mp4"
+          controls
+          playsinline
+          preload="metadata"
+          class="w-full h-auto max-h-[480px] object-contain bg-black"
+        >
+          متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+      </div>
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+        <label class="px-4 py-2 rounded-xl bg-white/10 hover:bg-pink-500/30 border border-pink-300/35 text-xs sm:text-sm font-bold text-white cursor-pointer transition">
+          اختر الفيديو من جهازك
+          <input id="video2FileInput" type="file" accept="video/*" class="hidden" />
+        </label>
+        <label class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-[#ffd166]/40 text-xs sm:text-sm font-bold text-[#ffd166] cursor-pointer transition">
+          🎵 صوت للفيديو الثاني
+          <input id="video2AudioInput" type="file" accept="audio/*" class="hidden" />
+        </label>
+        <span class="text-[11px] sm:text-xs text-pink-200/65">أو اسحب الفيديو وأفلته هنا (<span class="en-nums text-[#ffd166]">video_2.mp4</span>)</span>
+      </div>
+      <audio id="video2AudioPlayer" class="hidden" preload="metadata"></audio>
+    </section>
+
+    <!-- 6. معرض صور الطفولة والذكريات (Memories Photo Gallery) -->
+        <div class="mt-4 flex flex-wrap justify-center gap-2.5">
+          <label class="btn-romantic px-5 py-2.5 rounded-2xl text-white font-bold text-sm cursor-pointer inline-flex items-center gap-2">
+            <span>📸 ارفع صورك دلوقتي</span>
+            <input id="galleryMultiInput" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+          <button id="addMemoryBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-[#ffd166]/45 text-[#ffd166] font-bold text-sm cursor-pointer transition">
+            ➕ أضف ذكرى جديدة
+          </button>
+          <button id="resetMediaBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-black/35 hover:bg-red-500/25 border border-pink-300/25 text-pink-200 text-xs sm:text-sm font-bold cursor-pointer transition">
+            ↺ استعادة الافتراضي
+          </button>
+        </div>
+      </div>
+
+      <div id="memoriesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-7">
+        <!-- photo_1.jpg -->
+        <div class="memory-card glass-card rounded-3xl p-4 sm:p-5 sm:-rotate-1"
+             data-slot="photo_0"
+             data-src="photo_1.jpg"
+             data-caption="ضحكتك دي هي أحلى حاجة في الدنيا من يومك يا سوسو ❤️">
+          <div class="rounded-2xl overflow-hidden bg-black/40 border border-pink-300/25 aspect-[4/5] flex items-center justify-center relative cursor-pointer" onclick="openLightbox(this.closest('.memory-card'))">
+            <img
+              id="photoImg0"
+              src="photo_1.jpg"
+              alt="سوسو القمر"
+              class="w-full h-full object-cover transition duration-500 hover:scale-105"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#3b0a26] to-[#1d0830]">
+              <span class="text-4xl mb-2">📸</span>
+              <span class="en-nums text-sm font-bold text-[#ffd166]">photo_1.jpg</span>
+              <span class="text-xs text-pink-200/80 mt-1">صورة سوسو بفيونكة زرقاء</span>
+            </div>
+          </div>
+          <p class="memory-caption mt-4 text-center text-sm sm:text-base font-bold text-pink-50 leading-relaxed">
+            ضحكتك دي هي أحلى حاجة في الدنيا من يومك يا سوسو ❤️
+          </p>
+          <div class="mt-3 pt-3 border-t border-white/10 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="px-3 py-1.5 rounded-xl bg-pink-500/25 hover:bg-pink-500/40 border border-pink-300/35 text-xs font-bold text-white cursor-pointer transition">
+                تغيير الصورة
+                <input type="file" accept="image/*" class="hidden" onchange="handleCardPhotoChange('photo_0', this.files[0])" />
+              </label>
+              <button type="button" onclick="openLightbox(this.closest('.memory-card'))" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs text-pink-100 cursor-pointer transition">تكبير</button>
+            </div>
+            <input type="text" value="ضحكتك دي هي أحلى حاجة في الدنيا من يومك يا سوسو ❤️" placeholder="اكتب تعليق الصورة..." oninput="handleCardCaptionChange('photo_0', this.value)" class="w-full rounded-xl bg-black/35 border border-pink-300/25 px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#ffd166]" />
+          </div>
+        </div>
+
+        <!-- photo_2.jpg -->
+        <div class="memory-card glass-card rounded-3xl p-4 sm:p-5 sm:rotate-1"
+             data-slot="photo_1"
+             data-src="photo_2.jpg"
+             data-caption="نور عيني وأجمل طفلة في الكون كله ✨">
+          <div class="rounded-2xl overflow-hidden bg-black/40 border border-pink-300/25 aspect-[4/5] flex items-center justify-center relative cursor-pointer" onclick="openLightbox(this.closest('.memory-card'))">
+            <img
+              id="photoImg1"
+              src="photo_2.jpg"
+              alt="سوسو بيبي"
+              class="w-full h-full object-cover transition duration-500 hover:scale-105"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#3b0a26] to-[#1d0830]">
+              <span class="text-4xl mb-2">📸</span>
+              <span class="en-nums text-sm font-bold text-[#ffd166]">photo_2.jpg</span>
+              <span class="text-xs text-pink-200/80 mt-1">صورة سوسو وهي بيبي بطوق وردي</span>
+            </div>
+          </div>
+          <p class="memory-caption mt-4 text-center text-sm sm:text-base font-bold text-pink-50 leading-relaxed">
+            نور عيني وأجمل طفلة في الكون كله ✨
+          </p>
+          <div class="mt-3 pt-3 border-t border-white/10 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="px-3 py-1.5 rounded-xl bg-pink-500/25 hover:bg-pink-500/40 border border-pink-300/35 text-xs font-bold text-white cursor-pointer transition">
+                تغيير الصورة
+                <input type="file" accept="image/*" class="hidden" onchange="handleCardPhotoChange('photo_1', this.files[0])" />
+              </label>
+              <button type="button" onclick="openLightbox(this.closest('.memory-card'))" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs text-pink-100 cursor-pointer transition">تكبير</button>
+            </div>
+            <input type="text" value="نور عيني وأجمل طفلة في الكون كله ✨" placeholder="اكتب تعليق الصورة..." oninput="handleCardCaptionChange('photo_1', this.value)" class="w-full rounded-xl bg-black/35 border border-pink-300/25 px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#ffd166]" />
+          </div>
+        </div>
+
+        <!-- photo_3.jpg -->
+        <div class="memory-card glass-card rounded-3xl p-4 sm:p-5 sm:rotate-1"
+             data-slot="photo_2"
+             data-src="photo_3.jpg"
+             data-caption="اللي كان مستنيكِ من زمان عشان يعيش معاكي أجمل حكاية 💙">
+          <div class="rounded-2xl overflow-hidden bg-black/40 border border-pink-300/25 aspect-[4/5] flex items-center justify-center relative cursor-pointer" onclick="openLightbox(this.closest('.memory-card'))">
+            <img
+              id="photoImg2"
+              src="photo_3.jpg"
+              alt="حوده صغير بقميص أزرق"
+              class="w-full h-full object-cover transition duration-500 hover:scale-105"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#1d0830] to-[#3b0a26]">
+              <span class="text-4xl mb-2">📸</span>
+              <span class="en-nums text-sm font-bold text-[#ffd166]">photo_3.jpg</span>
+              <span class="text-xs text-pink-200/80 mt-1">صورة حوده بقميص أزرق</span>
+            </div>
+          </div>
+          <p class="memory-caption mt-4 text-center text-sm sm:text-base font-bold text-pink-50 leading-relaxed">
+            اللي كان مستنيكِ من زمان عشان يعيش معاكي أجمل حكاية 💙
+          </p>
+          <div class="mt-3 pt-3 border-t border-white/10 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="px-3 py-1.5 rounded-xl bg-pink-500/25 hover:bg-pink-500/40 border border-pink-300/35 text-xs font-bold text-white cursor-pointer transition">
+                تغيير الصورة
+                <input type="file" accept="image/*" class="hidden" onchange="handleCardPhotoChange('photo_2', this.files[0])" />
+              </label>
+              <button type="button" onclick="openLightbox(this.closest('.memory-card'))" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs text-pink-100 cursor-pointer transition">تكبير</button>
+            </div>
+            <input type="text" value="اللي كان مستنيكِ من زمان عشان يعيش معاكي أجمل حكاية 💙" placeholder="اكتب تعليق الصورة..." oninput="handleCardCaptionChange('photo_2', this.value)" class="w-full rounded-xl bg-black/35 border border-pink-300/25 px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#ffd166]" />
+          </div>
+        </div>
+
+        <!-- photo_4.jpg -->
+        <div class="memory-card glass-card rounded-3xl p-4 sm:p-5 sm:-rotate-1"
+             data-slot="photo_3"
+             data-src="photo_4.jpg"
+             data-caption="عريسِك من وهو صغير لحد العمر كله 💫">
+          <div class="rounded-2xl overflow-hidden bg-black/40 border border-pink-300/25 aspect-[4/5] flex items-center justify-center relative cursor-pointer" onclick="openLightbox(this.closest('.memory-card'))">
+            <img
+              id="photoImg3"
+              src="photo_4.jpg"
+              alt="حوده صغير ببدلة رمادي"
+              class="w-full h-full object-cover transition duration-500 hover:scale-105"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#1d0830] to-[#3b0a26]">
+              <span class="text-4xl mb-2">📸</span>
+              <span class="en-nums text-sm font-bold text-[#ffd166]">photo_4.jpg</span>
+              <span class="text-xs text-pink-200/80 mt-1">صورة حوده ببدلة رمادي</span>
+            </div>
+          </div>
+          <p class="memory-caption mt-4 text-center text-sm sm:text-base font-bold text-pink-50 leading-relaxed">
+            عريسِك من وهو صغير لحد العمر كله 💫
+          </p>
+          <div class="mt-3 pt-3 border-t border-white/10 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="px-3 py-1.5 rounded-xl bg-pink-500/25 hover:bg-pink-500/40 border border-pink-300/35 text-xs font-bold text-white cursor-pointer transition">
+                تغيير الصورة
+                <input type="file" accept="image/*" class="hidden" onchange="handleCardPhotoChange('photo_3', this.files[0])" />
+              </label>
+              <button type="button" onclick="openLightbox(this.closest('.memory-card'))" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs text-pink-100 cursor-pointer transition">تكبير</button>
+            </div>
+            <input type="text" value="عريسِك من وهو صغير لحد العمر كله 💫" placeholder="اكتب تعليق الصورة..." oninput="handleCardCaptionChange('photo_3', this.value)" class="w-full rounded-xl bg-black/35 border border-pink-300/25 px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#ffd166]" />
+          </div>
+        </div>
+      </div>
+
+      <!-- الكروت التفاعلية ثلاثية الأبعاد (Interactive 3D Flip Cards) -->
+      <div id="cardsSection" class="pt-6 space-y-5">
+        <div class="text-center">
+          <span class="inline-block px-4 py-1 rounded-full bg-white/10 border border-pink-300/30 text-xs sm:text-sm text-[#ffd166] font-bold mb-2">
+            🌷 تفاصيل صغيرة بس غالية
+          </span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white">
+            اضغطي على كل كارت يا سوسو 💌
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front glass-card">
+                <div class="text-4xl mb-2">❤️</div>
+                <div class="text-xl font-extrabold text-white">يا سوسو</div>
+                <div class="text-xs text-pink-200/75 mt-2">اضغطي لفتح الرسالة</div>
+              </div>
+              <div class="flip-back">
+                <div class="text-2xl mb-2">🥰</div>
+                <p class="text-sm sm:text-base font-bold text-white leading-relaxed">
+                  أجمل اسم وأقرب حد لقلبي، ضحكتك بتخليني أنسى تعب اليوم كله في ثانية.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front glass-card">
+                <div class="text-4xl mb-2">✨</div>
+                <div class="text-xl font-extrabold text-white">يا نور عيني</div>
+                <div class="text-xs text-pink-200/75 mt-2">اضغطي لفتح الرسالة</div>
+              </div>
+              <div class="flip-back">
+                <div class="text-2xl mb-2">🌟</div>
+                <p class="text-sm sm:text-base font-bold text-white leading-relaxed">
+                  وجودك منور دنيتي ومخلي كل مكان أحلى، ربنا يديمك نعمة في حياتي يا ساره.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front glass-card">
+                <div class="text-4xl mb-2">💫</div>
+                <div class="text-xl font-extrabold text-white">يا حياتي</div>
+                <div class="text-xs text-pink-200/75 mt-2">اضغطي لفتح الرسالة</div>
+              </div>
+              <div class="flip-back">
+                <div class="text-2xl mb-2">💖</div>
+                <p class="text-sm sm:text-base font-bold text-white leading-relaxed">
+                  إنتي فعلاً حياتي والنفس اللي بتنفسه، ومعاكي عرفت يعني إيه فرحة وأمان.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front glass-card">
+                <div class="text-4xl mb-2">🌹</div>
+                <div class="text-xl font-extrabold text-white">يا قلبي</div>
+                <div class="text-xs text-pink-200/75 mt-2">اضغطي لفتح الرسالة</div>
+              </div>
+              <div class="flip-back">
+                <div class="text-2xl mb-2">💍</div>
+                <p class="text-sm sm:text-base font-bold text-white leading-relaxed">
+                  أوعدك إني هفضل سندك وجنبك العمر كله، وهعمل كل اللي أقدر عليه عشان أشوفك مبسوطة دايمًا.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. زر المفاجأة والوعد (Surprise / Promise Section) -->
+    <section id="surpriseSection" class="glass-card glow-border rounded-[2rem] p-7 sm:p-10 text-center">
+      <div class="text-4xl mb-3 animate-heartbeat">🎁</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">
+        لسه في كلمة مخصوص ليكي يا سوسو
+      </h2>
+      <p class="text-pink-100/80 text-sm sm:text-base mb-6">
+        اضغطي على الزر وشوفي وعدي ليكي ❤️
+      </p>
+      <button
+        id="surpriseBtn"
+        type="button"
+        class="btn-romantic px-8 py-4 rounded-2xl text-white font-extrabold text-lg cursor-pointer inline-flex items-center gap-2"
+      >
+        <span>افتحي مفاجأتك</span>
+        <span>✨</span>
+      </button>
+    </section>
+
+    <!-- 10. استوديو التعديل والمزامنة + دليل الآيفون (Cloud Studio & iPhone Guide) -->
+    <section id="studioSection" class="glass-card glow-border rounded-[2rem] p-6 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-[#ffd166]/40 text-xs text-[#ffd166] font-bold mb-2">
+            <span>☁️</span>
+            <span>استوديو التعديل والمزامنة لآيفون ساره</span>
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">
+            غيّري أي حاجة في قصتنا وتوصل لساره فوراً
+          </h2>
+        </div>
+        <span id="syncStatusBadge" class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-500/20 border border-[#ffd166]/40 text-[#ffd166]">
+          وضع محلي (أضف إعدادات السحابة للمزامنة)
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="rounded-2xl bg-black/30 border border-pink-300/25 p-4 space-y-3">
+          <div class="font-bold text-[#ffd166]">1. ربط المزامنة السحابية (اختياري لفتحها على آيفون ساره)</div>
+          <p class="text-pink-100/80 leading-relaxed">
+            لو أضفت إعدادات المشروع السحابي في النافذة (أو عبر <span class="en-nums">__firebase_config</span>)، أي تعديل في النصوص أو روابط الصور والفيديو والصوت ينحفظ في المسار العام <span class="en-nums text-pink-200">/artifacts/{appId}/public/data/sara_gift</span>.
+          </p>
+          <textarea
+            id="firebaseConfigInput"
+            rows="3"
+            placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'
+            class="w-full rounded-xl bg-black/50 border border-pink-300/30 p-2.5 text-xs text-white en-nums focus:outline-none focus:border-[#ffd166]"
+          ></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button id="connectCloudBtn" type="button" class="px-4 py-2 rounded-xl bg-pink-500/30 hover:bg-pink-500/50 border border-pink-300/40 text-white font-bold cursor-pointer transition">
+              اتصال ومزامنة الآن
+            </button>
+            <button id="saveCloudStoryBtn" type="button" class="btn-romantic px-4 py-2 rounded-xl text-white font-bold cursor-pointer transition">
+              حفظ القصة في السحابة
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-black/30 border border-pink-300/25 p-4 space-y-3">
+          <div class="font-bold text-[#ffd166]">2. روابط الوسائط المباشرة + دليل آيفون ساره</div>
+          <div class="space-y-2">
+            <input id="cloudVideo1Url" type="url" placeholder="رابط مباشر للفيديو الأول (اختياري)" class="w-full rounded-xl bg-black/50 border border-pink-300/25 px-3 py-2 text-xs text-white en-nums focus:outline-none focus:border-[#ffd166]" />
+            <input id="cloudVideo2Url" type="url" placeholder="رابط مباشر للفيديو الثاني (اختياري)" class="w-full rounded-xl bg-black/50 border border-pink-300/25 px-3 py-2 text-xs text-white en-nums focus:outline-none focus:border-[#ffd166]" />
+            <input id="cloudAudioUrl" type="url" placeholder="رابط مباشر لأغنية عمرو دياب MP3 (اختياري)" class="w-full rounded-xl bg-black/50 border border-pink-300/25 px-3 py-2 text-xs text-white en-nums focus:outline-none focus:border-[#ffd166]" />
+          </div>
+          <ol class="list-decimal list-inside text-pink-100/85 space-y-1 text-xs leading-relaxed pt-1">
+            <li>افتح الرابط على <strong>Safari</strong> في آيفون ساره.</li>
+            <li>اضغط زر المشاركة (مربع وبداخله سهم للأعلى).</li>
+            <li>اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.</li>
+            <li>تفتح بالباسورد <span class="en-nums text-[#ffd166] font-bold">love</span> وتاريخ <span class="en-nums text-[#ffd166] font-bold">24/08/2025</span>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <p id="studioFeedback" class="text-xs sm:text-sm text-pink-200/90 hidden"></p>
+    </section>
+
+    <footer class="text-center text-xs sm:text-sm text-pink-200/70 pb-6 space-y-1">
+      <div>معمول بكل حب لـ <span class="text-[#ffd166] font-bold">ساره (سوسو)</span> — <span class="en-nums">24/08/2025</span> ❤️</div>
+      <div class="text-[11px] text-pink-200/55">ملاحظة النشر: التعديلات محفوظة في متصفحك؛ وعند الرفع النهائي على GitHub Pages / Netlify ضع الملفات بنفس الأسماء بجانب index.html.</div>
+    </footer>
+  </main>
+
+  <!-- ==========================================
+       7. مشغل الموسيقى العائم (Floating Music Player)
+  =========================================== -->
+  <div id="musicWidget" class="fixed bottom-4 left-4 right-4 sm:right-auto z-30 glass-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 hidden max-w-md">
+    <div class="flex items-center gap-3 min-w-0">
+      <div id="eqContainer" class="flex items-end gap-1 h-5 w-5 shrink-0">
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+      </div>
+      <div class="text-right min-w-0">
+        <div class="text-xs font-bold text-white leading-tight truncate">عمرو دياب — يوم ما اتقابلنا</div>
+        <div id="musicStatus" class="text-[10px] text-pink-200/80 truncate">جاهز أو اختر ملف MP3</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <label title="اختر ملف صوتي من جهازك" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-pink-300/30 text-white text-[11px] font-bold cursor-pointer transition">
+        🎵 ملف
+        <input id="audioFileInput" type="file" accept="audio/*" class="hidden" />
+      </label>
+      <button
+        id="muteToggleBtn"
+        type="button"
+        title="كتم / تشغيل الصوت"
+        class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-pink-400/30 text-white text-xs transition cursor-pointer"
+      >
+        🔊
+      </button>
+      <button
+        id="musicToggleBtn"
+        type="button"
+        class="px-3 py-1.5 rounded-xl bg-pink-500/25 hover:bg-pink-500/45 border border-pink-400/40 text-white text-xs font-bold transition cursor-pointer"
+      >
+        تشغيل
+      </button>
+    </div>
+    <audio id="bgMusic" loop preload="auto" src="amr_diab.mp3"></audio>
+  </div>
+
+  <!-- ==========================================
+       نافذة تكبير الصور (Lightbox Modal)
+  =========================================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4" onclick="closeLightbox(event)">
+    <div class="relative max-w-2xl w-full glass-card glow-border rounded-3xl p-4 sm:p-6 text-center" onclick="event.stopPropagation()">
+      <button
+        type="button"
+        onclick="closeLightbox()"
+        class="absolute top-3 left-3 w-9 h-9 rounded-full bg-white/15 hover:bg-pink-500/50 text-white font-bold flex items-center justify-center cursor-pointer transition"
+        aria-label="إغلاق"
+      >
+        ✕
+      </button>
+      <img id="lightboxImg" src="" alt="ذكرى حلوة" class="w-full max-h-[70vh] object-contain rounded-2xl mx-auto bg-black/40" />
+      <p id="lightboxCaption" class="mt-4 text-base sm:text-lg font-bold text-pink-50 leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       نافذة المفاجأة والوعد (Surprise Modal)
+  =========================================== -->
+  <div id="surpriseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4">
+    <div class="glass-card glow-border rounded-[2rem] p-7 sm:p-10 max-w-md w-full text-center relative">
+      <div class="text-5xl mb-3 animate-heartbeat">💍❤️</div>
+      <h3 class="text-2xl sm:text-3xl font-extrabold text-[#ffd166] mb-4">
+        وعدي ليكي يا سوسو
+      </h3>
+      <p class="font-poetic text-xl sm:text-2xl text-pink-50 leading-loose mb-6">
+        يا ساره يا نور عيني، أوعدك إني هفضل أحبك وأصونك وأسعدك، وتفضلي دايمًا أول وأجمل حاجة في حياتي.
+        ربنا يخليكي ليا العمر كله وميحرمنيش من ضحكتك أبدًا يا قلبي ❤️
+      </p>
+      <button
+        id="closeSurpriseBtn"
+        type="button"
+        class="btn-romantic px-7 py-3 rounded-2xl text-white font-bold cursor-pointer"
+      >
+        بحبك يا نور عيني ❤️
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. خلفية القلوب والنجوم والبوكيه المتحركة
+    // ==========================================
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0, height = 0;
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const stars = Array.from({ length: 65 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.8 + 0.4,
+      a: Math.random(),
+      da: (Math.random() * 0.015 + 0.005) * (Math.random() > 0.5 ? 1 : -1)
+    }));
+
+    const bokeh = Array.from({ length: 14 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 45 + 25,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: -Math.random() * 0.25 - 0.08,
+      color: ['rgba(255,77,136,0.08)', 'rgba(155,81,224,0.09)', 'rgba(255,209,102,0.07)'][Math.floor(Math.random() * 3)]
+    }));
+
+    const hearts = Array.from({ length: 22 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      size: Math.random() * 14 + 10,
+      speed: Math.random() * 0.7 + 0.35,
+      drift: Math.random() * 0.6 - 0.3,
+      opacity: Math.random() * 0.45 + 0.15,
+      char: Math.random() > 0.25 ? '❤' : '✨'
+    }));
+
+    function animateBg() {
+      ctx.clearRect(0, 0, width, height);
+      for (const s of stars) {
+        s.a += s.da;
+        if (s.a <= 0.1 || s.a >= 1) s.da *= -1;
+        ctx.fillStyle = `rgba(255, 240, 245, ${s.a})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (const b of bokeh) {
+        b.x += b.vx;
+        b.y += b.vy;
+        if (b.y + b.r < 0) {
+          b.y = height + b.r;
+          b.x = Math.random() * width;
+        }
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (const h of hearts) {
+        h.y -= h.speed;
+        h.x += Math.sin(h.y * 0.015) * 0.35 + h.drift * 0.2;
+        if (h.y < -30) {
+          h.y = height + 30;
+          h.x = Math.random() * width;
+        }
+        ctx.globalAlpha = h.opacity;
+        ctx.font = `${h.size}px serif`;
+        ctx.fillStyle = h.char === '❤' ? '#ff5c97' : '#ffd166';
+        ctx.fillText(h.char, h.x, h.y);
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animateBg);
+    }
+
+    // ==========================================
+    // 2. انفجار القلوب (Heart Confetti Burst)
+    // ==========================================
+    function burstHearts(count = 32, originX = window.innerWidth / 2, originY = window.innerHeight / 2) {
+      const emojis = ['❤️', '💖', '💕', '✨', '🌹', '💛'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-heart';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = `${originX}px`;
+        el.style.top = `${originY}px`;
+        document.body.appendChild(el);
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const distance = 110 + Math.random() * 210;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance - 40;
+        const rot = (Math.random() - 0.5) * 260;
+
+        el.animate([
+          { transform: 'translate(-50%, -50%) scale(0.4) rotate(0deg)', opacity: 1 },
+          { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(1.25) rotate(${rot}deg)`, opacity: 0 }
+        ], {
+          duration: 1200 + Math.random() * 700,
+          easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          fill: 'forwards'
+        });
+
+        setTimeout(() => el.remove(), 2000);
+      }
+    }
+
+    // ==========================================
+    // 3. شاشة التحميل وقفل كلمة السر (love)
+    // ==========================================
+    const loadingScreen = document.getElementById('loadingScreen');
+    const lockScreen = document.getElementById('lockScreen');
+    const lockCard = document.getElementById('lockCard');
+    const lockForm = document.getElementById('lockForm');
+    const passwordInput = document.getElementById('passwordInput');
+    const errorMsg = document.getElementById('errorMsg');
+    const mainContent = document.getElementById('mainContent');
+    const musicWidget = document.getElementById('musicWidget');
+
+    window.addEventListener('load', () => {
+      animateBg();
+      setTimeout(() => {
+        loadingScreen.style.opacity = '0';
+        setTimeout(() => {
+          loadingScreen.classList.add('hidden');
+          lockScreen.classList.remove('hidden');
+          passwordInput.focus();
+        }, 650);
+      }, 2000);
+    });
+
+    lockForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = passwordInput.value.trim().toLowerCase();
+      if (val === 'love') {
+        errorMsg.classList.add('hidden');
+        burstHearts(42);
+        lockScreen.style.transition = 'opacity 0.55s ease';
+        lockScreen.style.opacity = '0';
+        setTimeout(() => {
+          lockScreen.classList.add('hidden');
+          mainContent.classList.remove('hidden');
+          musicWidget.classList.remove('hidden');
+          startTyping();
+          updateCounter();
+          setInterval(updateCounter, 1000);
+        }, 500);
+      } else {
+        errorMsg.classList.remove('hidden');
+        lockCard.classList.remove('animate-shake');
+        void lockCard.offsetWidth;
+        lockCard.classList.add('animate-shake');
+        passwordInput.select();
+      }
+    });
+
+    // ==========================================
+    // 4. تأثير الكتابة للألقاب
+    // ==========================================
+    const nicknames = [
+      'يا سوسو ❤️',
+      'يا نور عيني ✨',
+      'يا حياتي 💫',
+      'يا قلبي 🌹'
+    ];
+    const typingEl = document.getElementById('typingText');
+    let nIdx = 0, cIdx = 0, deleting = false;
+
+    function startTyping() {
+      const current = nicknames[nIdx];
+      if (!deleting) {
+        cIdx++;
+        typingEl.textContent = current.slice(0, cIdx);
+        if (cIdx === current.length) {
+          deleting = true;
+          setTimeout(startTyping, 1600);
+          return;
+        }
+        setTimeout(startTyping, 95);
+      } else {
+        cIdx--;
+        typingEl.textContent = current.slice(0, cIdx);
+        if (cIdx === 0) {
+          deleting = false;
+          nIdx = (nIdx + 1) % nicknames.length;
+          setTimeout(startTyping, 350);
+          return;
+        }
+        setTimeout(startTyping, 55);
+      }
+    }
+
+    // ==========================================
+    // 5. العداد الزمني المباشر من 24/08/2025
+    // ==========================================
+    const startDate = new Date(2025, 7, 24, 0, 0, 0);
+
+    function updateCounter() {
+      const now = new Date();
+      if (now < startDate) {
+        ['cntYears', 'cntMonths', 'cntDays', 'cntHours', 'cntMinutes', 'cntSeconds'].forEach(id => {
+          document.getElementById(id).textContent = '0';
+        });
+        return;
+      }
+
+      let years = now.getFullYear() - startDate.getFullYear();
+      let months = now.getMonth() - startDate.getMonth();
+      let days = now.getDate() - startDate.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      document.getElementById('cntYears').textContent = String(years);
+      document.getElementById('cntMonths').textContent = String(months);
+      document.getElementById('cntDays').textContent = String(days);
+      document.getElementById('cntHours').textContent = String(now.getHours()).padStart(2, '0');
+      document.getElementById('cntMinutes').textContent = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('cntSeconds').textContent = String(now.getSeconds()).padStart(2, '0');
+    }
+
+    // ==========================================
+    // 6. تكبير الصور (Lightbox Modal)
+    // ==========================================
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    function openLightbox(card) {
+      const imgEl = card.querySelector('img');
+      lightboxImg.src = (imgEl && imgEl.src) ? imgEl.src : card.dataset.src;
+      lightboxCaption.textContent = card.dataset.caption;
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+    }
+
+    function closeLightbox(e) {
+      if (!e || e.target === lightboxModal) {
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+      }
+    }
+
+    // ==========================================
+    // 7. نافذة المفاجأة والوعد
+    // ==========================================
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const surpriseModal = document.getElementById('surpriseModal');
+    const closeSurpriseBtn = document.getElementById('closeSurpriseBtn');
+
+    surpriseBtn.addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      burstHearts(48, rect.left + rect.width / 2, rect.top + rect.height / 2);
+      surpriseModal.classList.remove('hidden');
+      surpriseModal.classList.add('flex');
+    });
+
+    closeSurpriseBtn.addEventListener('click', () => {
+      surpriseModal.classList.add('hidden');
+      surpriseModal.classList.remove('flex');
+      burstHearts(28);
+    });
+
+    surpriseModal.addEventListener('click', (e) => {
+      if (e.target === surpriseModal) {
+        surpriseModal.classList.add('hidden');
+        surpriseModal.classList.remove('flex');
+      }
+    });
+
+    // ==========================================
+    // 8. مشغل أغنية عمرو دياب + اختيار ملف صوتي
+    // ==========================================
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    const muteToggleBtn = document.getElementById('muteToggleBtn');
+    const audioFileInput = document.getElementById('audioFileInput');
+    const drawerAudioInput = document.getElementById('drawerAudioInput');
+    const musicStatus = document.getElementById('musicStatus');
+    const eqContainer = document.getElementById('eqContainer');
+    let isPlaying = false;
+    let audioObjectUrl = null;
+
+    function loadAudioFile(file) {
+      if (!file) return;
+      if (audioObjectUrl) URL.revokeObjectURL(audioObjectUrl);
+      audioObjectUrl = URL.createObjectURL(file);
+      bgMusic.src = audioObjectUrl;
+      musicStatus.textContent = file.name;
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicToggleBtn.textContent = 'إيقاف';
+        eqContainer.classList.add('playing');
+      }).catch(() => {
+        musicStatus.textContent = 'اضغط تشغيل لسماع الملف';
+      });
+    }
+
+    audioFileInput.addEventListener('change', (e) => loadAudioFile(e.target.files[0]));
+    drawerAudioInput.addEventListener('change', (e) => loadAudioFile(e.target.files[0]));
+
+    bgMusic.addEventListener('error', () => {
+      if (!audioObjectUrl) {
+        musicStatus.textContent = 'اختر MP3 أو ضع amr_diab.mp3';
+        musicStatus.classList.add('text-[#ffd166]');
+      }
+    });
+
+    bgMusic.addEventListener('canplay', () => {
+      if (!isPlaying && !audioObjectUrl) {
+        musicStatus.textContent = 'جاهزة للتشغيل ❤️';
+      }
+    });
+
+    musicToggleBtn.addEventListener('click', async () => {
+      if (!isPlaying) {
+        try {
+          await bgMusic.play();
+          isPlaying = true;
+          musicToggleBtn.textContent = 'إيقاف';
+          musicStatus.textContent = audioObjectUrl ? 'شغّالة دلوقتي ❤️' : 'عمرو دياب — شغّالة ❤️';
+          musicStatus.classList.remove('text-[#ffd166]');
+          eqContainer.classList.add('playing');
+        } catch (err) {
+          musicStatus.textContent = 'اختر ملف MP3 من زر 🎵 ملف';
+          musicStatus.classList.add('text-[#ffd166]');
+        }
+      } else {
+        bgMusic.pause();
+        isPlaying = false;
+        musicToggleBtn.textContent = 'تشغيل';
+        musicStatus.textContent = 'تم الإيقاف مؤقتًا';
+        eqContainer.classList.remove('playing');
+      }
+    });
+
+    muteToggleBtn.addEventListener('click', () => {
+      bgMusic.muted = !bgMusic.muted;
+      muteToggleBtn.textContent = bgMusic.muted ? '🔇' : '🔊';
+    });
+
+    // ==========================================
+    // 9. معاينة فورية للصور والفيديوهات + السحب والإفلات
+    // ==========================================
+    // 9. معاينة فورية للصور والفيديوهات + IndexedDB + السحب والإفلات
+    // ==========================================
+    const DB_NAME = 'SaraLoveGiftDB';
+    const STORE_NAME = 'mediaStore';
+    const photoIds = ['photoImg0', 'photoImg1', 'photoImg2', 'photoImg3'];
+    const activeObjectUrls = {};
+
+    function openMediaDB() {
+      return new Promise((resolve) => {
+        try {
+          if (!('indexedDB' in window)) return resolve(null);
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+    }
+
+    async function saveMediaItem(key, value) {
+      try {
+        const db = await openMediaDB();
+        if (!db) return;
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(value, key);
+      } catch {
+        // Fallback silently to Object URL in memory
+      }
+    }
+
+    async function getMediaItem(key) {
+      try {
+        const db = await openMediaDB();
+        if (!db) return null;
+        return await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch {
+        return null;
+      }
+    }
+
+    async function clearMediaDB() {
+      try {
+        const db = await openMediaDB();
+        if (!db) return;
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).clear();
+      } catch {
+        // Ignore
+      }
+    }
+
+    function toObjectUrl(key, fileOrBlob) {
+      if (activeObjectUrls[key]) URL.revokeObjectURL(activeObjectUrls[key]);
+      const url = URL.createObjectURL(fileOrBlob);
+      activeObjectUrls[key] = url;
+      return url;
+    }
+
+    function applyPhotoToCard(card, fileOrBlob) {
+      if (!card || !fileOrBlob) return;
+      const slot = card.dataset.slot || ('card_' + Math.random().toString(36).slice(2, 7));
+      const url = toObjectUrl(slot, fileOrBlob);
+      const img = card.querySelector('img');
+      if (img) {
+        img.src = url;
+        img.style.display = 'block';
+        const fallback = img.nextElementSibling;
+        if (fallback) fallback.style.display = 'none';
+      }
+      card.dataset.src = url;
+    }
+
+    async function handleCardPhotoChange(slot, file) {
+      if (!file) return;
+      const card = document.querySelector(`.memory-card[data-slot="${slot}"]`);
+      applyPhotoToCard(card, file);
+      await saveMediaItem(`photo:${slot}`, file);
+      burstHearts(12);
+    }
+
+    async function handleCardCaptionChange(slot, caption) {
+      const card = document.querySelector(`.memory-card[data-slot="${slot}"]`);
+      if (!card) return;
+      card.dataset.caption = caption;
+      const captionEl = card.querySelector('.memory-caption');
+      if (captionEl) captionEl.textContent = caption;
+      await saveMediaItem(`caption:${slot}`, caption);
+    }
+
+    function createExtraMemoryCard(slot, caption, fileOrBlob) {
+      const grid = document.getElementById('memoriesGrid');
+      const card = document.createElement('div');
+      card.className = 'memory-card glass-card rounded-3xl p-4 sm:p-5';
+      card.dataset.slot = slot;
+      card.dataset.caption = caption || 'ذكرى جديدة حلوة يا سوسو ❤️';
+
+      const imgSrc = fileOrBlob ? toObjectUrl(slot, fileOrBlob) : '';
+      card.dataset.src = imgSrc;
+
+      card.innerHTML = `
+        <div class="rounded-2xl overflow-hidden bg-black/40 border border-pink-300/25 aspect-[4/5] flex items-center justify-center relative cursor-pointer" onclick="openLightbox(this.closest('.memory-card'))">
+          <img src="${imgSrc}" alt="ذكرى إضافية" class="w-full h-full object-cover transition duration-500 hover:scale-105 ${imgSrc ? '' : 'hidden'}" />
+          <div class="${imgSrc ? 'hidden' : 'flex'} absolute inset-0 flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#3b0a26] to-[#1d0830]">
+            <span class="text-4xl mb-2">📸</span>
+            <span class="text-xs text-pink-200/80">اختر صورة لهذه الذكرى</span>
+          </div>
+        </div>
+        <p class="memory-caption mt-4 text-center text-sm sm:text-base font-bold text-pink-50 leading-relaxed">${card.dataset.caption}</p>
+        <div class="mt-3 pt-3 border-t border-white/10 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label class="px-3 py-1.5 rounded-xl bg-pink-500/25 hover:bg-pink-500/40 border border-pink-300/35 text-xs font-bold text-white cursor-pointer transition">
+              تغيير الصورة
+              <input type="file" accept="image/*" class="hidden" onchange="handleCardPhotoChange('${slot}', this.files[0])" />
+            </label>
+            <button type="button" onclick="removeExtraMemory('${slot}')" class="px-3 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/40 text-xs text-pink-100 cursor-pointer transition">حذف</button>
+          </div>
+          <input type="text" value="${card.dataset.caption.replace(/"/g, '&quot;')}" placeholder="اكتب تعليق الصورة..." oninput="handleCardCaptionChange('${slot}', this.value)" class="w-full rounded-xl bg-black/35 border border-pink-300/25 px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#ffd166]" />
+        </div>
+      `;
+      grid.appendChild(card);
+    }
+
+    async function removeExtraMemory(slot) {
+      const card = document.querySelector(`.memory-card[data-slot="${slot}"]`);
+      if (card) card.remove();
+      const extraSlots = (await getMediaItem('extra_slots')) || [];
+      const filtered = extraSlots.filter(s => s !== slot);
+      await saveMediaItem('extra_slots', filtered);
+    }
+
+    document.getElementById('addMemoryBtn').addEventListener('click', async () => {
+      const slot = 'extra_' + Date.now();
+      createExtraMemoryCard(slot, 'ذكرى جديدة مع نور عيني ❤️', null);
+      const extraSlots = (await getMediaItem('extra_slots')) || [];
+      extraSlots.push(slot);
+      await saveMediaItem('extra_slots', extraSlots);
+      burstHearts(14);
+    });
+
+    function applyPhotos(files) {
+      if (!files || !files.length) return;
+      const list = Array.from(files).slice(0, 4);
+      list.forEach(async (file, idx) => {
+        const slot = `photo_${idx}`;
+        const card = document.querySelector(`.memory-card[data-slot="${slot}"]`);
+        if (card) {
+          applyPhotoToCard(card, file);
+          await saveMediaItem(`photo:${slot}`, file);
+        }
+      });
+      burstHearts(18);
+    }
+
+    document.getElementById('galleryMultiInput').addEventListener('change', (e) => applyPhotos(e.target.files));
+    document.getElementById('drawerPhotosInput').addEventListener('change', (e) => applyPhotos(e.target.files));
+
+    async function applyVideo(videoId, file) {
+      if (!file) return;
+      const url = toObjectUrl(`video:${videoId}`, file);
+      const videoEl = document.getElementById(videoId);
+      videoEl.src = url;
+      videoEl.load();
+      await saveMediaItem(`video:${videoId}`, file);
+    }
+
+    async function applyAudioToPlayer(key, audioEl, file) {
+      if (!file) return;
+      const url = toObjectUrl(`audio:${key}`, file);
+      audioEl.src = url;
+      audioEl.classList.remove('hidden');
+      audioEl.load();
+      await saveMediaItem(`audio:${key}`, file);
+    }
+
+    document.getElementById('video1FileInput').addEventListener('change', (e) => applyVideo('video1', e.target.files[0]));
+    document.getElementById('video2FileInput').addEventListener('change', (e) => applyVideo('video2', e.target.files[0]));
+    document.getElementById('drawerVideo1Input').addEventListener('change', (e) => applyVideo('video1', e.target.files[0]));
+    document.getElementById('drawerVideo2Input').addEventListener('change', (e) => applyVideo('video2', e.target.files[0]));
+
+    document.getElementById('video1AudioInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const player = document.getElementById('video1AudioPlayer');
+      await applyAudioToPlayer('video1Audio', player, file);
+      player.play().catch(() => {});
+    });
+
+    document.getElementById('video2AudioInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const player = document.getElementById('video2AudioPlayer');
+      await applyAudioToPlayer('video2Audio', player, file);
+      player.play().catch(() => {});
+    });
+
+    document.getElementById('letterVideoInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const preview = document.getElementById('letterMediaPreview');
+      const vid = document.getElementById('letterExtraVideo');
+      preview.classList.remove('hidden');
+      vid.classList.remove('hidden');
+      await applyAudioToPlayer('letterVideo', vid, file);
+    });
+
+    document.getElementById('letterAudioInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const preview = document.getElementById('letterMediaPreview');
+      const aud = document.getElementById('letterExtraAudio');
+      preview.classList.remove('hidden');
+      aud.classList.remove('hidden');
+      await applyAudioToPlayer('letterAudio', aud, file);
+    });
+
+    // ربط تشغيل الصوت المرفق مع تشغيل الفيديو تلقائياً
+    document.getElementById('video1').addEventListener('play', () => {
+      const p = document.getElementById('video1AudioPlayer');
+      if (p.src) p.play().catch(() => {});
+    });
+    document.getElementById('video1').addEventListener('pause', () => document.getElementById('video1AudioPlayer').pause());
+
+    document.getElementById('video2').addEventListener('play', () => {
+      const p = document.getElementById('video2AudioPlayer');
+      if (p.src) p.play().catch(() => {});
+    });
+    document.getElementById('video2').addEventListener('pause', () => document.getElementById('video2AudioPlayer').pause());
+
+    function bindVideoDropZone(zoneId, videoId) {
+      const zone = document.getElementById(zoneId);
+      ['dragenter', 'dragover'].forEach(evt => {
+        zone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          zone.classList.add('ring-2', 'ring-[#ffd166]');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evt => {
+        zone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          zone.classList.remove('ring-2', 'ring-[#ffd166]');
+        });
+      });
+      zone.addEventListener('drop', (e) => {
+        const file = Array.from(e.dataTransfer.files || []).find(f => f.type.startsWith('video/'));
+        if (file) applyVideo(videoId, file);
+      });
+    }
+    bindVideoDropZone('video1DropZone', 'video1');
+    bindVideoDropZone('video2DropZone', 'video2');
+
+    // استعادة الوسائط المحفوظة في IndexedDB عند التحميل
+    async function restoreSavedMedia() {
+      for (let i = 0; i < 4; i++) {
+        const slot = `photo_${i}`;
+        const card = document.querySelector(`.memory-card[data-slot="${slot}"]`);
+        const savedPhoto = await getMediaItem(`photo:${slot}`);
+        if (savedPhoto && card) applyPhotoToCard(card, savedPhoto);
+
+        const savedCaption = await getMediaItem(`caption:${slot}`);
+        if (savedCaption && card) {
+          card.dataset.caption = savedCaption;
+          const capEl = card.querySelector('.memory-caption');
+          if (capEl) capEl.textContent = savedCaption;
+          const inputEl = card.querySelector('input[type="text"]');
+          if (inputEl) inputEl.value = savedCaption;
+        }
+      }
+
+      const extraSlots = (await getMediaItem('extra_slots')) || [];
+      for (const slot of extraSlots) {
+        const photo = await getMediaItem(`photo:${slot}`);
+        const caption = (await getMediaItem(`caption:${slot}`)) || 'ذكرى جديدة حلوة يا سوسو ❤️';
+        createExtraMemoryCard(slot, caption, photo);
+      }
+
+      for (const vidId of ['video1', 'video2']) {
+        const savedVid = await getMediaItem(`video:${vidId}`);
+        if (savedVid) {
+          const el = document.getElementById(vidId);
+          el.src = toObjectUrl(`video:${vidId}`, savedVid);
+          el.load();
+        }
+      }
+
+      const v1Aud = await getMediaItem('audio:video1Audio');
+      if (v1Aud) document.getElementById('video1AudioPlayer').src = toObjectUrl('audio:video1Audio', v1Aud);
+
+      const v2Aud = await getMediaItem('audio:video2Audio');
+      if (v2Aud) document.getElementById('video2AudioPlayer').src = toObjectUrl('audio:video2Audio', v2Aud);
+
+      const lVid = await getMediaItem('audio:letterVideo');
+      const lAud = await getMediaItem('audio:letterAudio');
+      if (lVid || lAud) {
+        document.getElementById('letterMediaPreview').classList.remove('hidden');
+        if (lVid) {
+          const el = document.getElementById('letterExtraVideo');
+          el.classList.remove('hidden');
+          el.src = toObjectUrl('audio:letterVideo', lVid);
+        }
+        if (lAud) {
+          const el = document.getElementById('letterExtraAudio');
+          el.classList.remove('hidden');
+          el.src = toObjectUrl('audio:letterAudio', lAud);
+        }
+      }
+
+      const bgAud = await getMediaItem('audio:bgMusic');
+      if (bgAud) {
+        audioObjectUrl = toObjectUrl('audio:bgMusic', bgAud);
+        bgMusic.src = audioObjectUrl;
+        musicStatus.textContent = 'تم استعادة الأغنية المحفوظة ❤️';
+      }
+    }
+
+    // حفظ أغنية المشغل العائم في IndexedDB
+    const origLoadAudioFile = loadAudioFile;
+    loadAudioFile = async function(file) {
+      origLoadAudioFile(file);
+      if (file) await saveMediaItem('audio:bgMusic', file);
+    };
+
+    document.getElementById('resetMediaBtn').addEventListener('click', async () => {
+      await clearMediaDB();
+      window.location.reload();
+    });
+
+    restoreSavedMedia();
+
+    // درج إعداد الملفات السريع
+    const setupDrawerBtn = document.getElementById('setupDrawerBtn');
+    const setupDrawerPanel = document.getElementById('setupDrawerPanel');
+    const setupChevron = document.getElementById('setupChevron');
+
+    setupDrawerBtn.addEventListener('click', () => {
+      const isOpen = !setupDrawerPanel.classList.contains('hidden');
+      setupDrawerPanel.classList.toggle('hidden', isOpen);
+      setupDrawerBtn.setAttribute('aria-expanded', String(!isOpen));
+      setupChevron.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+    });
+
+    // ==========================================
+    // 10. المزامنة السحابية (Firebase مع بديل آمن)
+    // ==========================================
+    const syncStatusBadge = document.getElementById('syncStatusBadge');
+    const studioFeedback = document.getElementById('studioFeedback');
+    const firebaseConfigInput = document.getElementById('firebaseConfigInput');
+    const cloudVideo1Url = document.getElementById('cloudVideo1Url');
+    const cloudVideo2Url = document.getElementById('cloudVideo2Url');
+    const cloudAudioUrl = document.getElementById('cloudAudioUrl');
+
+    let cloudDb = null;
+    let cloudDocRef = null;
+    let cloudUser = null;
+    let cloudSdk = null;
+
+    function showStudioMessage(msg, isError = false) {
+      studioFeedback.textContent = msg;
+      studioFeedback.className = `text-xs sm:text-sm font-bold ${isError ? 'text-[#ff8fa3]' : 'text-[#ffd166]'}`;
+      studioFeedback.classList.remove('hidden');
+    }
+
+    function applyCloudPayload(data) {
+      if (!data || typeof data !== 'object') return;
+      const letterEl = document.querySelector('#letterSection .font-poetic');
+      if (data.letter && letterEl) letterEl.textContent = data.letter;
+
+      if (data.video1Url) {
+        cloudVideo1Url.value = data.video1Url;
+        document.getElementById('video1').src = data.video1Url;
+      }
+      if (data.video2Url) {
+        cloudVideo2Url.value = data.video2Url;
+        document.getElementById('video2').src = data.video2Url;
+      }
+      if (data.audioUrl) {
+        cloudAudioUrl.value = data.audioUrl;
+        bgMusic.src = data.audioUrl;
+        musicStatus.textContent = 'تمت المزامنة من السحابة ❤️';
+      }
+      if (Array.isArray(data.captions)) {
+        data.captions.forEach((cap, i) => {
+          const card = document.querySelector(`.memory-card[data-slot="photo_${i}"]`);
+          if (card && cap) {
+            card.dataset.caption = cap;
+            const p = card.querySelector('.memory-caption');
+            const inp = card.querySelector('input[type="text"]');
+            if (p) p.textContent = cap;
+            if (inp) inp.value = cap;
+          }
+        });
+      }
+    }
+
+    function collectCloudPayload() {
+      const letterEl = document.querySelector('#letterSection .font-poetic');
+      const captions = [0, 1, 2, 3].map((i) => {
+        const card = document.querySelector(`.memory-card[data-slot="photo_${i}"]`);
+        return card ? card.dataset.caption : '';
+      });
+      return {
+        letter: letterEl ? letterEl.textContent.trim() : '',
+        video1Url: cloudVideo1Url.value.trim(),
+        video2Url: cloudVideo2Url.value.trim(),
+        audioUrl: cloudAudioUrl.value.trim(),
+        captions,
+        updatedAt: Date.now()
+      };
+    }
+
+    async function initCloudSync(rawConfigText) {
+      try {
+        let config = null;
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          config = JSON.parse(__firebase_config);
+        } else if (rawConfigText && rawConfigText.trim()) {
+          config = JSON.parse(rawConfigText.trim());
+        }
+        if (!config || !config.apiKey || !config.projectId) {
+          showStudioMessage('أضف إعدادات المشروع السحابي بصيغة JSON أولاً لتفعيل المزامنة مع آيفون ساره.', true);
+          return;
+        }
+
+        if (!cloudSdk) {
+          const [appMod, authMod, fsMod] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+          ]);
+          cloudSdk = { appMod, authMod, fsMod };
+        }
+
+        const { appMod, authMod, fsMod } = cloudSdk;
+        const appId = (typeof __app_id !== 'undefined' && __app_id) ? __app_id : (config.appId || 'sara-love-gift');
+        const app = appMod.initializeApp(config, 'saraSyncApp');
+        const auth = authMod.getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await authMod.signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await authMod.signInAnonymously(auth);
+        }
+        cloudUser = auth.currentUser;
+        if (!cloudUser) {
+          showStudioMessage('تعذر إتمام المصادقة السحابية.', true);
+          return;
+        }
+
+        cloudDb = fsMod.getFirestore(app);
+        cloudDocRef = fsMod.doc(cloudDb, 'artifacts', appId, 'public', 'data', 'sara_gift', 'main_story');
+
+        syncStatusBadge.textContent = 'متصل بالسحابة ومزامن ❤️';
+        syncStatusBadge.className = 'px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/20 border border-emerald-300/40 text-emerald-200';
+        showStudioMessage('تم الاتصال بالسحابة بنجاح؛ أي حفظ سيظهر على رابط ساره.');
+
+        fsMod.onSnapshot(
+          cloudDocRef,
+          (snap) => {
+            if (snap.exists()) applyCloudPayload(snap.data());
+          },
+          () => {
+            showStudioMessage('تعذر قراءة التحديثات المباشرة من السحابة.', true);
+          }
+        );
+      } catch (err) {
+        showStudioMessage('تعذر الاتصال بالسحابة؛ تأكد من صحة البيانات أو استمر بالوضع المحلي.', true);
+      }
+    }
+
+    document.getElementById('connectCloudBtn').addEventListener('click', () => {
+      initCloudSync(firebaseConfigInput.value);
+    });
+
+    document.getElementById('saveCloudStoryBtn').addEventListener('click', async () => {
+      const payload = collectCloudPayload();
+      await saveMediaItem('cloud_backup_payload', payload);
+      if (!cloudDb || !cloudDocRef || !cloudUser || !cloudSdk) {
+        showStudioMessage('تم الحفظ محلياً؛ اتصل بالسحابة لمزامنة التعديلات مع آيفون ساره.');
+        return;
+      }
+      try {
+        await cloudSdk.fsMod.setDoc(cloudDocRef, payload, { merge: true });
+        burstHearts(20);
+        showStudioMessage('تم حفظ القصة في السحابة وتحديث رابط ساره ❤️');
+      } catch {
+        showStudioMessage('حدث خطأ أثناء الحفظ السحابي، وتم الاحتفاظ بنسخة محلية.', true);
+      }
+    });
+
+    if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+      initCloudSync('');
+    }
+  </script>
+</body>
+</html>
